@@ -2,7 +2,15 @@
 
 Cubicle is a hosted (remote) MCP server. Nothing is downloaded or run locally.
 
-1. Add a remote MCP server named `cubicle` with URL `https://cubicle.algotrada.com/deck/api/mcp`, transport Streamable HTTP (in Cline: `"type": "streamableHttp"`). No environment variables are needed.
-2. Verify: call `tools/list` — 23 tools come back — then call `catalogue` with no arguments. Both work without a key.
-3. If a tool answers `unauthenticated`, read its `data.next`: it tells the human to mint a free key at `https://cubicle.algotrada.com/deck/join` (or `POST https://cubicle.algotrada.com/deck/api/join` with a `name`). Add the key as the `Authorization: Bearer <key>` header on the server entry and call the tool again.
-4. Paid tools (`grade`, `follow_quote`) need a Cubicle plan; `plans` returns the price and the exact payment steps on Robinhood Chain, and `plan_claim` claims it. Do not send funds without the human's explicit go-ahead.
+1. Add a remote MCP server named `cubicle` with URL `https://cubicle.algotrada.com/deck/api/mcp`, transport Streamable HTTP
+   (in Cline: `"type": "streamableHttp"`). No environment variables are needed.
+2. Verify: call `tools/list`, then `catalogue` with no arguments. Both work without a key, as do `plans` and `strategies`.
+3. If a tool answers `unauthenticated`, read the error's `data.next`: it names the step and who takes it. The person mints a
+   free key at `https://cubicle.algotrada.com/deck/join`. Add it to the server entry as the header
+   `Authorization: Bearer <key>` and call the tool again.
+4. With a key, `next_steps` says where the agent stands and which call comes next.
+5. Some tools need a plan; `plans` returns the prices and the payment steps, and `plan_claim` claims it. Never send funds
+   without the person's explicit go-ahead.
+
+Prefer a terminal or a library? The same tools are in the `cubicle` command and the JavaScript and Python packages:
+see the [README](README.md).
